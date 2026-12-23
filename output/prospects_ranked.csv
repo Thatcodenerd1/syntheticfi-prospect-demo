@@ -1,0 +1,21 @@
+Rank,Company,Website,Industry,Employees,Size Band,HQ City,HQ State,Region,Buyer Persona,Signal,Signal Detail,Tech Stack,Industry Fit (30),Size Fit (25),Signal Strength (25),Tech Fit (20),Total Score,Tier,Subject Line,Outreach Hook
+1,Meridian Wealth Partners,meridianwealth.example.com,fintech,120,Growth (50 to 500),San Francisco,CA,Hub (SF/NYC),Head of Growth or COO,funding,raised a $25M Series B,"HubSpot, Salesforce",30,25,25,20,100,Tier 1,Quick note after Meridian Wealth Partners' raise,"Saw Meridian Wealth Partners just raised a $25M Series B.
+Teams at that stage usually start feeling the pain of manual prospect research, so I wanted to share a quick note on how we automate the first pass."
+2,Redwood Planning Group,redwood.example.com,financial services,210,Growth (50 to 500),Los Angeles,CA,Major metro,Head of Growth or COO,expansion,acquired a smaller RIA firm,"HubSpot, Salesforce",30,25,25,20,100,Tier 1,"Redwood Planning Group is expanding, a quick note","Saw Redwood Planning Group acquired a smaller RIA firm.
+Expanding means a lot of new accounts to research, and we built a tool that does that first pass in minutes."
+3,Alder & Finch,alderfinch.example.com,financial services,60,Growth (50 to 500),New York,NY,Hub (SF/NYC),Head of Growth or COO,hiring,hiring a VP of Sales,"HubSpot, Outreach",30,25,18,20,93,Tier 1,Saw Alder & Finch is hiring in GTM,"Noticed Alder & Finch is hiring a VP of Sales.
+New GTM hires usually inherit a messy pipeline, so happy to share how teams clean it up fast."
+4,Copperline Capital,copperline.example.com,financial services,85,Growth (50 to 500),New York,NY,Hub (SF/NYC),Head of Growth or COO,hiring,hiring a Head of Growth,"Salesforce, Outreach",30,25,18,20,93,Tier 1,Saw Copperline Capital is hiring in GTM,"Noticed Copperline Capital is hiring a Head of Growth.
+New GTM hires usually inherit a messy pipeline, so happy to share how teams clean it up fast."
+5,Northgate Analytics,northgate.example.com,B2B SaaS,320,Growth (50 to 500),Austin,TX,Major metro,VP Sales or Head of Growth,expansion,opened a second office in Denver,"HubSpot, Marketo",20,25,25,20,90,Tier 1,"Northgate Analytics is expanding, a quick note","Saw Northgate Analytics opened a second office in Denver.
+Expanding means a lot of new accounts to research, and we built a tool that does that first pass in minutes."
+6,Harborview Advisory,harborview.example.com,financial services,650,Mid-market (501 to 1000),Chicago,IL,Major metro,Head of Growth or COO,funding,raised a $40M Series C,Salesforce,30,12,25,20,87,Tier 1,Quick note after Harborview Advisory's raise,"Saw Harborview Advisory just raised a $40M Series C.
+Teams at that stage usually start feeling the pain of manual prospect research, so I wanted to share a quick note on how we automate the first pass."
+7,Bluepeak Lending,bluepeak.example.com,fintech,45,Startup (under 50),San Francisco,CA,Hub (SF/NYC),Head of Growth or COO,product,launched a new borrower portal,HubSpot,30,12,12,20,74,Tier 2,After Bluepeak Lending's launch,"Caught the news that Bluepeak Lending launched a new borrower portal.
+Launch cycles are a good moment to revisit who the ideal next customers are, and we can help map that."
+8,Fieldstone Labs,fieldstone.example.com,B2B SaaS,28,Startup (under 50),Seattle,WA,Major metro,VP Sales or Head of Growth,hiring,hiring three AEs,Pipedrive,20,12,18,15,65,Tier 2,Saw Fieldstone Labs is hiring in GTM,"Noticed Fieldstone Labs is hiring three AEs.
+New GTM hires usually inherit a messy pipeline, so happy to share how teams clean it up fast."
+9,Summitline Software,summitline.example.com,B2B SaaS,1500,Enterprise (over 1000),Denver,CO,Major metro,VP Sales or Head of Growth,product,shipped an AI assistant feature,"Salesforce, Pardot",20,5,12,20,57,Tier 3,After Summitline Software's launch,"Caught the news that Summitline Software shipped an AI assistant feature.
+Launch cycles are a good moment to revisit who the ideal next customers are, and we can help map that."
+10,Cascade Credit Co,cascade.example.com,fintech,900,Mid-market (501 to 1000),Boston,MA,Major metro,Head of Growth or COO,none,,Spreadsheets and email,30,12,0,10,52,Tier 3,Intro for Cascade Credit Co,"Been following Cascade Credit Co in the fintech space (900 people, based in Boston).
+Worth a quick intro on how teams like yours automate the research behind outreach?"
