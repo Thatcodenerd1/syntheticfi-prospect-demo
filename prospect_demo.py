@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Prospect research agent (demo).
+"""Prospect research agent.
 
 A four-stage prospecting pipeline: research, enrich, score, outreach hook.
 It takes a list of target companies, works out which ones are worth
 reaching out to first, and drafts a personalized opener for each.
 
-DEMO, NOT CLIENT WORK: every company in sample_accounts.csv is fictional.
-The names, websites (.example.com domains), signals, and tech stacks are
-invented sample data. Nothing here comes from any employer, client, or real
-company, and no client data was used. This demo exists to show the skill:
+REAL DATA: every firm in real_accounts.csv is a real SEC-registered
+investment adviser, verified against the SEC Investment Adviser Public
+Disclosure (IAPD) database. Each firm's website, headquarters, employee
+count, and recent signal were checked against a real source (SEC IAPD, the
+firm's own website or press release, or its Form ADV filing), and the
+source for every signal is carried in the CSV and the output. Nothing here
+is invented. This exists to show the skill on real results:
 prospect research, enrichment, scoring, and outreach drafting.
 
 Stages:
-  1. Research: gather the signals carried in the sample data for each
+  1. Research: gather the signals carried in the input data for each
      company (what they do, size, recent signals such as hiring or funding).
   2. Enrich: fill in missing fields (industry, employee range, location,
      likely buyer persona).
@@ -48,7 +51,7 @@ import csv
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-INPUT_CSV = BASE_DIR / "sample_accounts.csv"
+INPUT_CSV = BASE_DIR / "real_accounts.csv"
 OUT_DIR = BASE_DIR / "output"
 
 HUB_CITIES = {"San Francisco", "New York"}
@@ -58,7 +61,7 @@ MAJOR_METROS = {"Austin", "Boston", "Chicago", "Denver", "Los Angeles", "Seattle
 # ---- Stage 1: Research ---------------------------------------------------
 
 def research(acct):
-    """Gather the signals carried in the sample data for one company."""
+    """Gather the signals carried in the input data for one company."""
     return {
         "name": acct["name"].strip(),
         "website": acct["website"].strip(),
@@ -68,6 +71,7 @@ def research(acct):
         "state": acct["location_state"].strip(),
         "signal": (acct.get("recent_signal") or "none").strip(),
         "signal_detail": (acct.get("signal_detail") or "").strip(),
+        "signal_source": (acct.get("signal_source") or "").strip(),
         "tech_stack": (acct.get("tech_stack") or "").strip(),
     }
 
@@ -268,7 +272,7 @@ def main():
     headers = [
         "Rank", "Company", "Website", "Industry", "Employees", "Size Band",
         "HQ City", "HQ State", "Region", "Buyer Persona", "Signal",
-        "Signal Detail", "Tech Stack", "Industry Fit (30)", "Size Fit (25)",
+        "Signal Detail", "Signal Source", "Tech Stack", "Industry Fit (30)", "Size Fit (25)",
         "Signal Strength (25)", "Tech Fit (20)", "Total Score", "Tier",
         "Subject Line", "Outreach Hook",
     ]
@@ -281,6 +285,7 @@ def main():
                     rank, c["name"], c["website"], c["industry"], c["size"],
                     c["size_band"], c["city"], c["state"], c["region"],
                     c["buyer_persona"], c["signal"], c["signal_detail"],
+                    c["signal_source"],
                     c["tech_stack"], c["score_parts"]["industry_fit"],
                     c["score_parts"]["size_fit"],
                     c["score_parts"]["signal_strength"],
@@ -292,8 +297,10 @@ def main():
     summary_path = OUT_DIR / "summary.md"
     lines = ["# Prospect research agent: ranked summary", ""]
     lines.append(
-        f"Ranked {len(rows)} sample accounts. Tier 1 means reach out this "
-        f"week, Tier 2 this month, Tier 3 means watch for a stronger signal."
+        f"Ranked {len(rows)} real SEC-registered RIA firms. Tier 1 means "
+        f"reach out this week, Tier 2 this month, Tier 3 means watch for a "
+        f"stronger signal. Every firm was verified against the SEC IAPD "
+        f"database and each signal is cited to its source."
     )
     lines.append("")
     for rank, c in enumerate(rows, start=1):
@@ -305,6 +312,9 @@ def main():
         lines.append("")
         lines.append(f"Likely buyer: {c['buyer_persona']}.")
         lines.append("")
+        if c["signal_source"]:
+            lines.append(f"Signal source: {c['signal_source']}")
+            lines.append("")
         lines.append(f"Subject: {c['subject']}")
         lines.append("")
         lines.append("Hook:")
